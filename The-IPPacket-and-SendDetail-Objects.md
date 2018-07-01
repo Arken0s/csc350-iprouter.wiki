@@ -58,9 +58,9 @@ public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacke
 The method will use this data to perform it's tasks. When it is ready, it creates the new **IPPacket** and needs to return this to **Router.java** so that it can be sent. Refer to the **IPPacket.java** class provided by Graha, for the required data. I also needs to provide the destination address and port. For now, don't worry about the port; just use a null value.
 
 In order to return these values, we are using an object called **SendDetail**, which, when created, contains three values:
-* **Destination Address** - The IP address to which we are sending the IP Packet.
-* **Destination Port** - The port required with the address.
-* **IPPacket** - The **IPPacket** created in the method being sent to the destination.
+* **destinationAddress** - The IP address to which we are sending the IP Packet.
+* **destinationPort** - The port required with the address.
+* **outgoingIPPacket** - The **IPPacket** created in the method being sent to the destination.
 
 This is one of the last lines of code you will have in your method. To create the object, follow this example: **KEEP IN MIND, YOU WILL NEED TO REPLACE THE PLACEHOLDER VARIABLES WITH YOUR OWN VARIABLES**
 
