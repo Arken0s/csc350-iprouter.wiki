@@ -35,7 +35,7 @@ Within **Router.java**, we will have a "switch case", which is the part of the c
 In order for your function to do what it needs to, it needs to receive three things from the main **Router.java** class: 
 
 * **sourceAddress** - The IP address we received it from, in case we need to reply.
-* **soucePort** - Needed along with the address to properly reply.
+* **sourcePort** - Needed along with the address to properly reply.
 * **incomingIPPacket** - This is the **IPPacket** object we received.
 
 The code will look like this:
