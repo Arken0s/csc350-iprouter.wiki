@@ -12,7 +12,8 @@ This is the object that Graham as provided for us. You can think of it as our pr
 
 ```public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
     //CODE GOES HERE
-    }```
+    }
+```
 
 You may need this variables in your method.
 
@@ -20,7 +21,8 @@ You may need this variables in your method.
 
 * The method will need to create a SendDetail() object. This is passed back to **Router.java** for sending.
  
-```SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);```. 
+```SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
+```
 
 * Once the object is created, the method needs to return it with.
 
@@ -43,13 +45,15 @@ The code will look like this:
 ```switch (messageType) {
     case 0:
         DoPing(incomingIPPacket, sourceAddress, sourcePort);
-        break;```
+        break;
+```
 
 Notice that when DoPing() is called, we are providing it with the three required arguments. This means that when each method is created, we need to include these arguments in it's creation. Using the example above:
 
 ```public static void DoPing(IPPacket incomingIPPacket, InetAddress sourceAddress, int sourcePort) returns SendDetail {
     //CODE GOES HERE
-    }```
+    }
+```
 
 The method will use this data to perform it's tasks. When it is ready, it creates the new **IPPacket** and needs to return this to **Router.java** so that it can be sent. Refer to the **IPPacket.java** class provided by Graha, for the required data. I also needs to provide the destination address and port. For now, don't worry about the port; just use a null value.
 
@@ -60,7 +64,8 @@ In order to return these values, we are using an object called **SendDetail**, w
 
 This is one of the last lines of code you will have in your method. To create the object, follow this example: **KEEP IN MIND, YOU WILL NEED TO REPLACE THE PLACEHOLDER VARIABLES WITH YOUR OWN VARIABLES**
 
-```SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);```
+```SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
+```
 
 At the end of your method, the last line of code should be `return sendDetail` (or whatever you named that variable). This will return the new **SendDetail** object to **Router.java** so that it can send it!
 
