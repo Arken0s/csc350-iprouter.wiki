@@ -2,12 +2,12 @@
 
 This is the object that Graham as provided for us. You can think of it as our protocol between us at the other students (nodes). Within the **IPPacket** is the message that is applicable to the request we receive. All of our messages will contain one of these, and each method needs to create one.
 
-# How to pass data between the case methods (DoPing(), DoExchange(), Ping(), etc.) and **Router.java**
+# How to pass data between the case methods (DoPing(), DoExchange(), Ping(), etc.) and **Router.java** for sending.
 
 ## TL;DR (Quick Explanation)
 
 * When creating your method, include the following arguments:
-`public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) {
+`public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
     //CODE GOES HERE
     }`
 You may need this variables in your method.
@@ -17,16 +17,18 @@ You may need this variables in your method.
 * The method will need to create a SendDetail() object. This is passed back to **Router.java** for sending. 
 `SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);`. 
 
-* Once the object is created, the method needs to return it with. 
+* Once the object is created, the method needs to return it with.
 `return sendDetail` (or whatever you called the SendDetail variable)
 
 That's it!
 
-## Explanation
+## Full Explanation
+
+**Make sure you download the SendDetail.java from the here and add it to your project files.**
 
 Within **Router.java**, we will have a "switch case", which is the part of the code that reads the type of message we receive and then determines which function we need to perform (such as DoPing(), DoExchange(), etc). Once a switch case is determined, the function is then "called".
 
-In order for that function to do what it needs to, it needs to receive three things from the main **Router.java** class: 
+In order for your function to do what it needs to, it needs to receive three things from the main **Router.java** class: 
 
 * **incomingIPPacket** - This is the **IPPacket** object we received.
 * **sourceAddress** - The IP address we received it from, in case we need to reply.
@@ -41,12 +43,20 @@ The code will look like this:
 
 Notice that when DoPing() is called, we are providing it with the three required arguments. This means that when each method is created, we need to include these arguments in it's creation. Using the example above:
 
-`public static void DoPing(IPPacket incomingIPPacket, InetAddress sourceAddress, int sourcePort) {
+`public static void DoPing(IPPacket incomingIPPacket, InetAddress sourceAddress, int sourcePort) returns SendDetail {
     //CODE GOES HERE
     }`
 
 The method will use this data to perform it's tasks. When it is ready, it creates the new **IPPacket** and needs to return this to **Router.java** so that it can be sent. Refer to the **IPPacket.java** class provided by Graha, for the required data. I also needs to provide the destination address and port. For now, don't worry about the port; just use a null value.
 
-In order to return these values, we are using an object called **SendDetail**
+In order to return these values, we are using an object called **SendDetail**, which, when created, contains three values:
+* Destination Address - The IP address to which we are sending the IP Packet.
+* Destination Port - The port required with the address.
+* IPPacket - The **IPPacket** created in the method being sent to the destination.
+
+This is one of the last lines of code you will have in your method. To create the object, follow this example: **KEEP IN MIND, YOU WILL NEED TO REPLACE THE PLACEHOLDER VARIABLES WITH YOUR OWN VARIABLES**
+`SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);`
+
+At the end of your method, the last line of code should be `return sendDetail` (or whatever you named that variable). This will return the new **SendDetail** object to **Router.java** so that it can send it!
 
 
