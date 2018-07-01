@@ -68,6 +68,10 @@ This is one of the last lines of code you will have in your method. To create th
 SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
 ```
 
-At the end of your method, the last line of code should be `return sendDetail` (or whatever you named that variable). This will return the new **SendDetail** object to **Router.java** so that it can send it!
+At the end of your method, the last line of code should be 
+```java
+return sendDetail;
+```  
+(or whatever you named that variable). This will return the new **SendDetail** object to **Router.java** so that it can send it!
 
 
