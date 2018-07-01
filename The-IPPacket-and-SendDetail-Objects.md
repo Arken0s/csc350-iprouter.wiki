@@ -8,26 +8,19 @@ This is the object that Graham as provided for us. You can think of it as our pr
 
 ## TL;DR (Quick Explanation)
 
-* When creating your method, include the following arguments:
+* When creating your method, include the following arguments as you may need them for your method:
 
 ```java
 public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
     //CODE GOES HERE
     }
 ```
-
-You may need this variables in your method.
-
 * The method needs to create an **IPPacket** object, as well as create variables for the destination IP address and port (we can worry about getting the port later, just use a placeholder for now) for the destination.
-
 * The method will need to create a SendDetail() object. This is passed back to **Router.java** for sending.
- 
 ```java
 SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
 ```
-
 * Once the object is created, the method needs to return it with.
-
 ```java
 return sendDetail
 ``` 
