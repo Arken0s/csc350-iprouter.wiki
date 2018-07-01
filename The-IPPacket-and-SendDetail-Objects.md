@@ -10,7 +10,8 @@ This is the object that Graham as provided for us. You can think of it as our pr
 
 * When creating your method, include the following arguments:
 
-```public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
+```java
+public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
     //CODE GOES HERE
     }
 ```
@@ -21,12 +22,16 @@ You may need this variables in your method.
 
 * The method will need to create a SendDetail() object. This is passed back to **Router.java** for sending.
  
-```SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
+```java
+SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
 ```
 
 * Once the object is created, the method needs to return it with.
 
-`return sendDetail` (or whatever you called the SendDetail variable)
+```java
+return sendDetail
+``` 
+(or whatever you called the SendDetail variable)
 
 That's it!
 
@@ -42,7 +47,8 @@ In order for your function to do what it needs to, it needs to receive three thi
 
 The code will look like this:
 
-```switch (messageType) {
+```java
+switch (messageType) {
     case 0:
         DoPing(incomingIPPacket, sourceAddress, sourcePort);
         break;
@@ -50,7 +56,8 @@ The code will look like this:
 
 Notice that when DoPing() is called, we are providing it with the three required arguments. This means that when each method is created, we need to include these arguments in it's creation. Using the example above:
 
-```public static void DoPing(IPPacket incomingIPPacket, InetAddress sourceAddress, int sourcePort) returns SendDetail {
+```java
+public static void DoPing(IPPacket incomingIPPacket, InetAddress sourceAddress, int sourcePort) returns SendDetail {
     //CODE GOES HERE
     }
 ```
@@ -64,7 +71,8 @@ In order to return these values, we are using an object called **SendDetail**, w
 
 This is one of the last lines of code you will have in your method. To create the object, follow this example: **KEEP IN MIND, YOU WILL NEED TO REPLACE THE PLACEHOLDER VARIABLES WITH YOUR OWN VARIABLES**
 
-```SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
+```java
+SendDetail sendDetail = new SendDetail(destinationAddress, destinationPort, outgoingIPPacket);
 ```
 
 At the end of your method, the last line of code should be `return sendDetail` (or whatever you named that variable). This will return the new **SendDetail** object to **Router.java** so that it can send it!
