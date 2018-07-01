@@ -4,6 +4,8 @@ This is the object that Graham as provided for us. You can think of it as our pr
 
 # How to pass data between the case methods (DoPing(), DoExchange(), Ping(), etc.) and **Router.java** for sending.
 
+**Make sure you download the SendDetail.java [from here](https://github.com/Jakeobie/csc350-iprouter/blob/master/SendDetail.java) and add it to your project files.**
+
 ## TL;DR (Quick Explanation)
 
 * When creating your method, include the following arguments:
@@ -23,8 +25,6 @@ You may need this variables in your method.
 That's it!
 
 ## Full Explanation
-
-**Make sure you download the SendDetail.java from the here and add it to your project files.**
 
 Within **Router.java**, we will have a "switch case", which is the part of the code that reads the type of message we receive and then determines which function we need to perform (such as DoPing(), DoExchange(), etc). Once a switch case is determined, the function is then "called".
 
