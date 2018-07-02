@@ -11,7 +11,7 @@ This is the object that Graham as provided for us. You can think of it as our pr
 * When creating your method, include the following arguments as you may need them for your method:
 
 ```java
-public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
+public static METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
     //CODE GOES HERE
     }
 ```
@@ -50,7 +50,7 @@ switch (messageType) {
 Notice that when DoPing() is called, we are providing it with the three required arguments. This means that when each method is created, we need to include these arguments in it's creation. Using the example above:
 
 ```java
-public static void METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
+public static METHODNAME(InetAddress sourceAddress, int sourcePort, IPPacket incomingIPPacket) returns SendDetail {
     //CODE GOES HERE
     }
 ```
